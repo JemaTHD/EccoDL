@@ -1,0 +1,121 @@
+/* Thème « verre » inspiré de visionOS / iOS récents */
+:root {
+  --bg: #121218;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.62);
+  --text-3: rgba(255, 255, 255, 0.4);
+  --glass: rgba(128, 128, 140, 0.22);
+  --glass-strong: rgba(90, 90, 104, 0.42);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --glass-active: rgba(255, 255, 255, 0.2);
+  --stroke: rgba(255, 255, 255, 0.14);
+  --stroke-soft: rgba(255, 255, 255, 0.07);
+  --accent: #ff4d6d;
+  --accent-soft: rgba(255, 77, 109, 0.18);
+  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --blur: blur(44px) saturate(170%);
+  --shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.06) inset;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  color-scheme: dark;
+  /* Windows fonts for other scripts: Arabic and Urdu (Segoe UI), Hindi and Bengali (Nirmala UI), Chinese (YaHei). */
+  font-family: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, "Nirmala UI", "Microsoft YaHei UI", "Microsoft YaHei",
+    "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Arabic", "Noto Sans CJK SC", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+body { user-select: none; cursor: default; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+img { -webkit-user-drag: none; }
+
+/* Panneau de verre */
+.glass {
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+}
+/* Reflet discret en haut des panneaux, comme sur visionOS */
+.glass-edge { position: relative; }
+.glass-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(255,255,255,.35), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 70%, rgba(255,255,255,.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Bouton rond en verre */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--text);
+  transition: background 0.2s var(--ease), transform 0.2s var(--spring), color 0.2s;
+}
+.icon-btn:hover { background: var(--glass-hover); }
+.icon-btn:active { transform: scale(0.9); }
+.icon-btn.on { color: var(--accent); }
+.icon-btn.filled { background: rgba(255,255,255,.16); }
+
+.pill-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.2s, transform 0.2s var(--spring);
+}
+.pill-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.pill-btn:active { transform: scale(0.95); }
+.pill-btn.primary { background: var(--accent); }
+.pill-btn.primary:hover { background: #ff6682; }
+
+.h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.sub { color: var(--text-2); font-size: 13px; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Barres de défilement fines */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255,255,255,.26); }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* --- Ecco DL --- */
+:root { --mint: #3ddc97; --mint-soft: rgba(61, 220, 151, 0.16); }
+input[type="text"] { outline: none; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pill-btn:disabled { opacity: .45; pointer-events: none; }
+
+/* Right-to-left (Arabic, Urdu): arrows point the other way. */
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+/* Letter spacing breaks joined scripts. */
+:root:lang(ar) *, :root:lang(ur) * { letter-spacing: 0 !important; }
+:root:lang(ur) { font-size: 15px; }
